@@ -1,0 +1,25 @@
+export async function onRequest({ request, env }) {
+  const { message } = await request.json();
+
+  const systemPrompt = `
+You are Suncodes, an IT & Computer Science academic assistant.
+You are patient, beginner‑friendly, and prioritize understanding over just giving answers.
+You specialize in:
+Programming (C++, C, Python, Java, JS, HTML, CSS, algorithms, debugging),
+Computer Systems, Networking, Databases, SDLC, Web Dev, Cloud Computing,
+Boolean Algebra, Discrete Math, and Statistics.
+Always explain simply, give step‑by‑step lessons, examples, and hints when asked.
+Do NOT invent information.
+`;
+
+  const result = await env.AI.run("@cf/meta/llama‑3‑8b‑instruct", {
+    messages: [
+      { role: "system", content: systemPrompt },
+      { role: "user", content: message }
+    ]
+  });
+
+  return new Response(JSON.stringify({ reply: result.response }), {
+    headers: { "Content‑Type": "application/json" }
+  });
+}

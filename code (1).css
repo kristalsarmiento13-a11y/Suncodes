@@ -1,0 +1,9 @@
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#111;color:#fff;margin:0;padding:20px}
+.container{max-width:900px;margin:0 auto}
+#chatbox{height:500px;overflow-y:auto;background:#222;padding:16px;border-radius:12px;margin-bottom:16px}
+.message{margin:8px 0;padding:12px;border-radius:8px}
+.user{background:#2563eb;text-align:right}
+.ai{background:#333;text-align:left}
+textarea{width:80%;padding:12px;border-radius:8px;font-size:16px}
+button{width:18%;padding:12px;background:#2563eb;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer}
